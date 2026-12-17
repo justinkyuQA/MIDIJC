@@ -123,10 +123,10 @@ $('play').onclick=async()=>{
   playing=true;render();
   try{
     await audio();
-    const base=ctx.currentTime+.04;let end=0;
+    const base=ctx.currentTime+.04, mode=$('audition').value;let end=0;
     for(const n of notes){const at=base+n.t,f=freq(n.n),d=Math.min(n.d,.95);
-      if(lastMode==='quiet'||(lastMode==='pads'&&hit(n.n)<0))tone(f,f,at,d,.14,'triangle');
-      else monitor(n,at,lastMode);
+      if(mode==='notes')tone(f,f,at,d,.14,'triangle');
+      else monitor(n,at,mode);
       end=Math.max(end,n.t+d);
     }
     msg('Playing take…');setTimeout(()=>{playing=false;msg('Take ready.');render();},(end+.1)*1000);

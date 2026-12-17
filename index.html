@@ -12,7 +12,7 @@
 <p id="state" role="status">Choose Record to use your mic or USB interface.</p>
 </section>
 <section class="deck"><h2>Pad map</h2><p class="hint">Set a pitch class (any octave). Tap a pad to hear it.</p><div class="pads" id="pads"></div></section>
-<section class="deck"><h2>Take <small id="count">0 notes</small></h2><div class="row"><button id="play" disabled>▶ Play</button><button id="export" disabled>↓ Save MIDI</button><button id="clear" disabled>Clear take</button></div>
+<section class="deck"><h2>Take <small id="count">0 notes</small></h2><div class="row"><label for="audition">Replay as</label><select id="audition"><option value="notes">Synth notes</option><option value="pads">Mapped drums</option><option value="both">Drums + bass</option></select><button id="play" disabled>▶ Play</button><button id="export" disabled>↓ Save MIDI</button><button id="clear" disabled>Clear take</button></div>
 <ol id="notes" aria-label="Detected notes"></ol></section>
 <details><summary>First test</summary><p>Phone: use the built-in mic and sing three separate notes. Tap Stop, then Play or Save MIDI. Guitar: use the interface’s INST input, select that device and the correct channel, then try clean single notes. Wear headphones for live pads. Pitch tracking is monophonic, not chord transcription.</p><p>Audio stays on your device. No account or uploads.</p></details>
 </main><script type="module" src="./app.js"></script></body></html>
