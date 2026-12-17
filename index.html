@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171c18"><title>MIDIJC • Signal to Notes</title><link rel="stylesheet" href="./style.css"><link rel="manifest" href="./app.webmanifest"></head>
+<body><main>
+<header><p class="label">PIPE DREAM FACTORY / MK 01</p><h1>MIDI<span>JC</span></h1><p>Play a riff. Hear it trigger pads. Keep the MIDI.</p></header>
+<section class="deck" aria-label="Input and transport">
+<div class="row"><label for="source">Input</label><select id="source"><option value="default">Default mic or interface</option></select><button id="scan">Find inputs</button></div>
+<div class="row"><label for="channel">Input channel</label><select id="channel"><option value="0">1 (mono / left)</option><option value="1">2 (right)</option></select>
+<label for="mode">Monitor</label><select id="mode"><option value="quiet">Silent capture</option><option value="pads">Live pads</option><option value="both">Pads + bass</option></select></div>
+<div class="screen"><div><span class="label">DETECTED NOTE</span><output id="pitch">···</output></div><div><span class="label">INPUT LEVEL</span><meter id="level" min="0" max="1" value="0" aria-label="Input peak"></meter></div></div>
+<div class="row controls"><button class="primary" id="record">● Record</button><button id="stop" disabled>■ Stop</button><button id="demo">Load demo</button><label class="file">Import audio<input type="file" id="import" accept="audio/*"></label></div>
+<p id="state" role="status">Choose Record to use your mic or USB interface.</p>
+</section>
+<section class="deck"><h2>Pad map</h2><p class="hint">Set a pitch class (any octave). Tap a pad to hear it.</p><div class="pads" id="pads"></div></section>
+<section class="deck"><h2>Take <small id="count">0 notes</small></h2><div class="row"><button id="play" disabled>▶ Play</button><button id="export" disabled>↓ Save MIDI</button><button id="clear" disabled>Clear take</button></div>
+<ol id="notes" aria-label="Detected notes"></ol></section>
+<details><summary>First test</summary><p>Phone: use the built-in mic and sing three separate notes. Tap Stop, then Play or Save MIDI. Guitar: use the interface’s INST input, select that device and the correct channel, then try clean single notes. Wear headphones for live pads. Pitch tracking is monophonic, not chord transcription.</p><p>Audio stays on your device. No account or uploads.</p></details>
+</main><script type="module" src="./app.js"></script></body></html>
